@@ -56,7 +56,6 @@ const fetchColors = async () => {
 
       // Logica del Lucchetto
       const finalColors = formattedColor.map((nuovoColore: any, index: number) => {
-        // Controllo di sicurezza: color esiste?
         const vecchioColore = color && color[index];
 
         if (vecchioColore && vecchioColore.isLocked) {
@@ -67,16 +66,12 @@ const fetchColors = async () => {
       });
 
       setColor(finalColors);
-      // --- FINE ZONA PROTETTA ---
 
     } catch (error) {
-      // Se qualcosa si rompe nel blocco 'try', finisci qui
       console.error("Errore API:", error);
       alert("C'è stato un problema con l'API dei colori.");
       
     } finally {
-      // 2. SPEGNI IL CARICAMENTO
-      // Questo viene eseguito SEMPRE, sia se va bene, sia se va male.
       setLoading(false);
     }
   };
