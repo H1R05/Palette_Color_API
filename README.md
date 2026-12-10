@@ -15,13 +15,3 @@ Avvia il server di sviluppo:
 ```bash
 npm run dev
 ```
-
-## Build
-
-Per controllare il codice TypeScript e creare la versione pronta per la distribuzione:
-
-```bash
-npm run build
-```
-
-I file generati vengono salvati nella cartella `dist/`.
